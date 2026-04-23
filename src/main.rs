@@ -46,6 +46,10 @@ impl ControlCenter {
         let dev = handle.device();
         let cfg = dev.active_config_descriptor().unwrap();
         let (iface, endpoint_out) = get_endpoints(&cfg).unwrap();
+        if handle.kernel_driver_active(iface).unwrap() {
+            handle.detach_kernel_driver(iface).unwrap();
+        }
+
         handle.claim_interface(iface).unwrap();
 
         return Self {
